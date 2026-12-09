@@ -87,6 +87,26 @@ final class AssetPublisherTest extends TestCase
         );
     }
 
+    public function testSourceWithHashCallbackInConstructor(): void
+    {
+        $publisher = new AssetPublisher(
+            $this->aliases,
+            hashCallback: static fn(): string => 'hash',
+        );
+        $manager = $this->manager->withPublisher($publisher);
+
+        $manager->register(SourceAsset::class);
+
+        $this->assertSame(
+            ['/baseUrl/hash/css/stub.css'],
+            $manager->getCssFiles()['/baseUrl/hash/css/stub.css'],
+        );
+        $this->assertSame(
+            ['/baseUrl/hash/js/stub.js'],
+            $manager->getJsFiles()['/baseUrl/hash/js/stub.js'],
+        );
+    }
+
     public function testSourcesPublishOptionsOnlyRegex(): void
     {
         $bundle = new SourceAsset();

@@ -59,12 +59,19 @@ final class AssetPublisher implements AssetPublisherInterface
      * @param bool $forceCopy Whether the directory being published should be copied even if it is found in the target
      * directory. See {@see withForceCopy()}.
      * @param bool $linkAssets Whether to use symbolic link to publish asset files. See {@see withLinkAssets()}.
+     * @param callable|null $hashCallback A callback that will be called to produce hash for asset directory
+     * generation. See {@see withHashCallback()}.
+     *
+     * @psalm-param HashCallback|null $hashCallback
      */
     public function __construct(
         private readonly Aliases $aliases,
         private bool $forceCopy = false,
         private bool $linkAssets = false,
-    ) {}
+        ?callable $hashCallback = null,
+    ) {
+        $this->hashCallback = $hashCallback;
+    }
 
     public function publish(AssetBundle $bundle): array
     {
