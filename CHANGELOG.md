@@ -2,6 +2,7 @@
 
 ## 5.1.3 under development
 
+- New #171: Add optional `$hashCallback` parameter to `AssetPublisher` constructor (@plux96)
 - Enh #172: Explicitly import classes and constants in "use" section (@mspirkov)
 - Enh #174: Remove unnecessary files from Composer package (@mspirkov)
 

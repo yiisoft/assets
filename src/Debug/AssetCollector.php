@@ -52,10 +52,6 @@ final class AssetCollector implements SummaryCollectorInterface
         ];
     }
 
-    /**
-     * https://github.com/phpstan/phpstan/issues/12201
-     * @phpstan-ignore method.unused
-     */
     private function reset(): void
     {
         $this->assetBundles = [];
