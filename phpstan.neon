@@ -1,9 +1,8 @@
 parameters:
-  level: 10
-  paths:
-    - src
-  ignoreErrors:
-    - identifier: missingType.iterableValue
-
-includes:
-  - phar://phpstan.phar/conf/bleedingEdge.neon
+    level: max
+    phpVersion:
+        min: 80100 # PHP 8.1
+        max: 80599 # PHP 8.5, including all patch releases
+    treatPhpDocTypesAsCertain: false
+    paths:
+        - src

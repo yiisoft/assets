@@ -21,7 +21,7 @@ composer run infection
 The code is statically analyzed with [PHPStan](https://phpstan.org/). To run static analysis:
 
 ```shell
-composer run phpstan
+./vendor/bin/phpstan
 ```
 
 ## Code style

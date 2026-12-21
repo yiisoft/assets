@@ -25,18 +25,16 @@ use function substr;
  *
  * It is used by {@see AssetManager} to convert files after they have been published.
  *
- * @psalm-type IsOutdatedCallback = callable(string,string,string,string,string):bool
+ * @phpstan-type IsOutdatedCallback = callable(string,string,string,string,string):bool
  *
- * @psalm-import-type ConverterOptions from AssetConverterInterface
+ * @phpstan-import-type ConverterOptions from AssetConverterInterface
  */
 final class AssetConverter implements AssetConverterInterface
 {
     /**
-     * @var array The commands that are used to perform the asset conversion.
+     * @var array<string, array{0:string,1:string}> The commands that are used to perform the asset conversion.
      * The keys are the asset file extension names, and the values are the corresponding
      * target script types (either "css" or "js") and the commands used for the conversion.
-     *
-     * @psalm-var array<string, array{0:string,1:string}>
      */
     private array $commands = [
         'less' => ['css', 'lessc {from} {to} --no-color --source-map'],
@@ -48,17 +46,15 @@ final class AssetConverter implements AssetConverterInterface
     ];
 
     /**
-     * @var callable|null A PHP callback, which should be invoked to check whether asset conversion result is
+     * @var IsOutdatedCallback|null A PHP callback, which should be invoked to check whether asset conversion result is
      * outdated.
-     *
-     * @psalm-var IsOutdatedCallback|null
      */
     private $isOutdatedCallback = null;
 
     /**
      * @param Aliases $aliases The aliases instance.
      * @param LoggerInterface $logger The logger instance.
-     * @param array $commands The commands that are used to perform the asset
+     * @param array<string, array{0:string,1:string}> $commands The commands that are used to perform the asset
      * conversion. The keys are the asset file extension names, and the values are the corresponding target script types
      * (either "css" or "js") and the commands used for the conversion.
      *
@@ -72,8 +68,6 @@ final class AssetConverter implements AssetConverterInterface
      * ```
      * @param bool $forceConvert Whether the source asset file should be converted even if its result already exists.
      * See {@see withForceConvert()}.
-     *
-     * @psalm-param array<string, array{0:string,1:string}> $commands
      */
     public function __construct(
         private readonly Aliases $aliases,
@@ -147,7 +141,7 @@ final class AssetConverter implements AssetConverterInterface
     /**
      * Returns a new instance with a callback that is used to check for outdated result.
      *
-     * @param callable $isOutdatedCallback A PHP callback, which should be invoked to check whether asset conversion result is outdated.
+     * @param IsOutdatedCallback $isOutdatedCallback A PHP callback, which should be invoked to check whether asset conversion result is outdated.
      * It will be invoked only if conversion target file exists and its modification time is older then the one of
      * source file.
      * Callback should match following signature:
@@ -179,8 +173,6 @@ final class AssetConverter implements AssetConverterInterface
      *     return false;
      * }
      * ```
-     *
-     * @psalm-param IsOutdatedCallback $isOutdatedCallback
      */
     public function withIsOutdatedCallback(callable $isOutdatedCallback): self
     {
@@ -298,7 +290,7 @@ final class AssetConverter implements AssetConverterInterface
     }
 
     /**
-     * @psalm-param ConverterOptions $options
+     * @param ConverterOptions $options
      */
     private function buildConverterOptions(string $srcExt, array $options): string
     {

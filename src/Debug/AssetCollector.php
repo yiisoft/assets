@@ -15,12 +15,12 @@ final class AssetCollector implements SummaryCollectorInterface
     use CollectorTrait;
 
     /**
-     * @psalm-var list<AssetBundle>
+     * @var list<AssetBundle>
      */
     private array $assetBundles = [];
 
     /**
-     * @psalm-return list<AssetBundle>
+     * @return list<AssetBundle>
      */
     public function getCollected(): array
     {
@@ -37,7 +37,7 @@ final class AssetCollector implements SummaryCollectorInterface
     }
 
     /**
-     * @psalm-return array{bundles?: array{total: int}}
+     * @return array{bundles?: array{total: int}}
      */
     public function getSummary(): array
     {
@@ -52,6 +52,7 @@ final class AssetCollector implements SummaryCollectorInterface
         ];
     }
 
+    // @phpstan-ignore method.unused
     private function reset(): void
     {
         $this->assetBundles = [];
