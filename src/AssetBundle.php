@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Yiisoft\Assets;
 
 use Yiisoft\View\WebView;
+use Yiisoft\Files\PathMatcher\PathMatcherInterface;
 
 /**
  * `AssetBundle` represents a collection of asset files, such as CSS, JS, images.
@@ -16,7 +17,11 @@ use Yiisoft\View\WebView;
  * An asset bundle can depend on other asset bundles. When registering an asset bundle with a view, all its dependent
  * asset bundles will be automatically registered.
  *
- * @psalm-suppress ClassMustBeFinal
+ * @phpstan-import-type CssFile from AssetManager
+ * @phpstan-import-type CssString from AssetManager
+ * @phpstan-import-type JsFile from AssetManager
+ * @phpstan-import-type JsString from AssetManager
+ * @phpstan-import-type ConverterOptions from AssetConverterInterface
  */
 class AssetBundle
 {
@@ -74,6 +79,8 @@ class AssetBundle
      *     'key' => 'css/d.css',
      * ]
      * ```
+     *
+     * @var (CssFile|string)[]
      */
     public array $css = [];
 
@@ -101,12 +108,16 @@ class AssetBundle
      *     'key4' => ['a { color: red; }', 3, 'crossorigin' => 'any'],
      * ];
      * ```
+     *
+     * @var (CssString|string)[]
      */
     public array $cssStrings = [];
 
     /**
      * The options that will be passed to {@see WebView::registerCssFile()}
      * when registering the CSS files in this bundle.
+     *
+     * @var array<string, mixed>
      */
     public array $cssOptions = [];
 
@@ -132,6 +143,8 @@ class AssetBundle
      *          'path' => '@root/tests/public/sourcepath/sass'
      *      ],
      * ];
+     *
+     * @var ConverterOptions
      */
     public array $converterOptions = [
         'less' => null,
@@ -153,6 +166,8 @@ class AssetBundle
      *     Yiisoft\Yii\Bulma\Asset\BulmaAsset:class,
      * ]:
      * ```
+     *
+     * @var string[]
      */
     public array $depends = [];
 
@@ -171,6 +186,8 @@ class AssetBundle
      *   pairs that will be used to overwrite {@see $jsOptions} settings for this entry.
      *
      * Note that only a forward slash "/" should be used as directory separator.
+     *
+     * @var (JsFile|string)[]
      */
     public array $js = [];
 
@@ -198,12 +215,16 @@ class AssetBundle
      *     'key4' => ['alert(8);', 3, 'id' => 'second'],
      * ];
      * ```
+     *
+     * @var (JsString|string)[]
      */
     public array $jsStrings = [];
 
     /**
      * The options that will be passed to {@see WebView::registerJsFile()}
      * when registering the JS files in this bundle.
+     *
+     * @var array<string, mixed>
      */
     public array $jsOptions = [];
 
@@ -239,6 +260,8 @@ class AssetBundle
      *     ['var2', 'value2', 3],
      * ];
      * ```
+     *
+     * @var mixed[]
      */
     public array $jsVars = [];
 
@@ -253,6 +276,14 @@ class AssetBundle
      *  - `beforeCopy` (`callable`)
      *  - `filter` (`PathMatcherInterface`)
      *  - `recursive` (`bool`)
+     *
+     * @var array{
+     *     forceCopy?: bool,
+     *     afterCopy?: callable,
+     *     beforeCopy?: callable,
+     *     filter?: PathMatcherInterface,
+     *     recursive?: bool
+     * }
      */
     public array $publishOptions = [];
 
@@ -272,6 +303,8 @@ class AssetBundle
      *     'js/script.js',
      * ]:
      * ```
+     *
+     * @var list<string>
      */
     public array $export = [];
 

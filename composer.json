@@ -44,7 +44,6 @@
         "rector/rector": "^2.1.4",
         "shipmonk/composer-dependency-analyser": "^1.8",
         "spatie/phpunit-watcher": "^1.24",
-        "vimeo/psalm": "^6.13.1",
         "yiisoft/di": "^1.4",
         "yiisoft/test-support": "^3.0.2",
         "yiisoft/yii-debug": "dev-master"
@@ -86,7 +85,7 @@
         "test": "phpunit --testdox --no-interaction",
         "test-watch": "phpunit-watcher watch",
         "infection": "vendor/bin/infection --only-covered",
-        "phpstan": "vendor/bin/phpstan analyse",
+        "phpstan": "phpstan",
         "phpstan-clear-cache": "vendor/bin/phpstan clear-result-cache",
         "dependency-analyser": "composer-dependency-analyser"
     }

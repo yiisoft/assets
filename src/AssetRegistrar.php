@@ -19,39 +19,39 @@ use function sprintf;
  *
  * @internal
  *
- * @psalm-import-type CssFile from AssetManager
- * @psalm-import-type CssString from AssetManager
- * @psalm-import-type JsFile from AssetManager
- * @psalm-import-type JsString from AssetManager
- * @psalm-import-type JsVar from AssetManager
- * @psalm-import-type ConverterOptions from AssetConverterInterface
+ * @phpstan-import-type CssFile from AssetManager
+ * @phpstan-import-type CssString from AssetManager
+ * @phpstan-import-type JsFile from AssetManager
+ * @phpstan-import-type JsString from AssetManager
+ * @phpstan-import-type JsVar from AssetManager
+ * @phpstan-import-type ConverterOptions from AssetConverterInterface
  */
 final class AssetRegistrar
 {
     private ?AssetConverterInterface $converter = null;
 
     /**
-     * @psalm-var CssFile[]
+     * @var CssFile[]
      */
     private array $cssFiles = [];
 
     /**
-     * @psalm-var CssString[]
+     * @var CssString[]
      */
     private array $cssStrings = [];
 
     /**
-     * @psalm-var JsFile[]
+     * @var JsFile[]
      */
     private array $jsFiles = [];
 
     /**
-     * @psalm-var JsString[]
+     * @var JsString[]
      */
     private array $jsStrings = [];
 
     /**
-     * @psalm-var JsVar[]
+     * @var JsVar[]
      */
     private array $jsVars = [];
 
@@ -61,9 +61,7 @@ final class AssetRegistrar
     ) {}
 
     /**
-     * @return array Config array of CSS files.
-     *
-     * @psalm-return CssFile[]
+     * @return CssFile[] Config array of CSS files.
      */
     public function getCssFiles(): array
     {
@@ -71,9 +69,7 @@ final class AssetRegistrar
     }
 
     /**
-     * @return array CSS blocks.
-     *
-     * @psalm-return CssString[]
+     * @return CssString[] CSS blocks.
      */
     public function getCssStrings(): array
     {
@@ -81,9 +77,7 @@ final class AssetRegistrar
     }
 
     /**
-     * @return array Config array of JavaScript files.
-     *
-     * @psalm-return JsFile[]
+     * @return JsFile[] Config array of JavaScript files.
      */
     public function getJsFiles(): array
     {
@@ -91,9 +85,7 @@ final class AssetRegistrar
     }
 
     /**
-     * @return array JavaScript code blocks.
-     *
-     * @psalm-return JsString[]
+     * @return JsString[] JavaScript code blocks.
      */
     public function getJsStrings(): array
     {
@@ -101,9 +93,7 @@ final class AssetRegistrar
     }
 
     /**
-     * @return array JavaScript variables.
-     *
-     * @psalm-return list<JsVar>
+     * @return list<JsVar> JavaScript variables.
      */
     public function getJsVars(): array
     {
@@ -192,13 +182,12 @@ final class AssetRegistrar
     private function convertCss(AssetBundle $bundle): void
     {
         foreach ($bundle->css as $i => $css) {
-            /** @psalm-var CssFile|string $css */
+            /** @var CssFile|string $css */
             if (is_array($css)) {
                 $file = $css[0];
                 if (AssetUtil::isRelative($file)) {
                     $baseFile = $this->aliases->get("{$bundle->basePath}/{$file}");
                     if (is_file($baseFile)) {
-                        /** @psalm-suppress PossiblyNullArgument, PossiblyNullReference, MixedArgumentTypeCoercion */
                         // @phpstan-ignore method.nonObject
                         $css[0] = $this->converter->convert(
                             $file,
@@ -212,7 +201,6 @@ final class AssetRegistrar
             } elseif (AssetUtil::isRelative($css)) {
                 $baseCss = $this->aliases->get("{$bundle->basePath}/{$css}");
                 if (is_file("$baseCss")) {
-                    /** @psalm-suppress PossiblyNullArgument, PossiblyNullReference, MixedArgumentTypeCoercion */
                     // @phpstan-ignore method.nonObject
                     $bundle->css[$i] = $this->converter->convert(
                         $css,
@@ -230,13 +218,12 @@ final class AssetRegistrar
     private function convertJs(AssetBundle $bundle): void
     {
         foreach ($bundle->js as $i => $js) {
-            /** @psalm-var JsFile|string $js */
+            /** @var JsFile|string $js */
             if (is_array($js)) {
                 $file = $js[0];
                 if (AssetUtil::isRelative($file)) {
                     $baseFile = $this->aliases->get("{$bundle->basePath}/{$file}");
                     if (is_file($baseFile)) {
-                        /** @psalm-suppress PossiblyNullArgument, PossiblyNullReference, MixedArgumentTypeCoercion */
                         // @phpstan-ignore method.nonObject
                         $js[0] = $this->converter->convert(
                             $file,
@@ -250,7 +237,6 @@ final class AssetRegistrar
             } elseif (AssetUtil::isRelative($js)) {
                 $baseJs = $this->aliases->get("{$bundle->basePath}/{$js}");
                 if (is_file($baseJs)) {
-                    /** @psalm-suppress PossiblyNullArgument, PossiblyNullReference */
                     // @phpstan-ignore method.nonObject
                     $bundle->js[$i] = $this->converter->convert($js, $bundle->basePath);
                 }
@@ -260,6 +246,8 @@ final class AssetRegistrar
 
     /**
      * Registers a CSS file.
+     *
+     * @param CssFile|string $css
      *
      * @throws InvalidConfigException
      */
@@ -299,7 +287,7 @@ final class AssetRegistrar
             $css[1] = $bundle->cssPosition;
         }
 
-        /** @psalm-var CssFile */
+        /** @var CssFile */
         $css = $this->mergeOptionsWithArray($bundle->cssOptions, $css);
 
         $this->cssFiles[$key ?: $url] = $css;
@@ -325,7 +313,7 @@ final class AssetRegistrar
             $config[1] = $bundle->cssPosition;
         }
 
-        /** @psalm-var CssString */
+        /** @var CssString */
         $config = $this->mergeOptionsWithArray($bundle->cssOptions, $config);
 
         if ($key === null) {
@@ -337,6 +325,8 @@ final class AssetRegistrar
 
     /**
      * Registers a JavaScript file.
+     *
+     * @param JsFile|string $js
      *
      * @throws InvalidConfigException
      */
@@ -376,7 +366,7 @@ final class AssetRegistrar
             $js[1] = $bundle->jsPosition;
         }
 
-        /** @psalm-var JsFile */
+        /** @var JsFile */
         $js = $this->mergeOptionsWithArray($bundle->jsOptions, $js);
 
         $this->jsFiles[$key ?: $url] = $js;
@@ -401,7 +391,7 @@ final class AssetRegistrar
             $jsString[1] = $bundle->jsPosition;
         }
 
-        /** @psalm-var JsString */
+        /** @var JsString */
         $jsString = $this->mergeOptionsWithArray($bundle->jsOptions, $jsString);
 
         if ($key === null) {
@@ -474,6 +464,11 @@ final class AssetRegistrar
     }
 
     /**
+     * @param array<string, mixed> $options
+     * @param mixed[] $array
+     *
+     * @return mixed[]
+     *
      * @throws InvalidConfigException
      */
     private function mergeOptionsWithArray(array $options, array $array): array
