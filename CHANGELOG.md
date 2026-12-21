@@ -1,5 +1,9 @@
 # Yii Assets Change Log
 
+## 5.2.1 under development
+
+- no changes in this release.
+
 ## 5.2.0 December 21, 2026
 
 - New #171: Add optional `$hashCallback` parameter to `AssetPublisher` constructor (@plux96)
