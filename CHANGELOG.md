@@ -1,12 +1,12 @@
 # Yii Assets Change Log
 
-## 5.1.3 under development
+## 5.2.0 December 21, 2026
 
-- Enh #185: Add PHP 8.6 support (@vjik)
-- Chg #184: Replace Psalm with PHPStan (@vjik)
 - New #171: Add optional `$hashCallback` parameter to `AssetPublisher` constructor (@plux96)
+- Chg #184: Replace Psalm with PHPStan (@vjik)
 - Enh #172: Explicitly import classes and constants in "use" section (@mspirkov)
 - Enh #174: Remove unnecessary files from Composer package (@mspirkov)
+- Enh #185: Add PHP 8.6 support (@vjik)
 
 ## 5.1.2 December 13, 2025
 
