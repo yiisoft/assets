@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Yiisoft\Assets;
 
 use Yiisoft\View\WebView;
+use Yiisoft\Files\PathMatcher\PathMatcherInterface;
 
 /**
  * `AssetBundle` represents a collection of asset files, such as CSS, JS, images.
@@ -279,7 +280,7 @@ class AssetBundle
      *     forceCopy?: bool,
      *     afterCopy?: callable,
      *     beforeCopy?: callable,
-     *     filter?: \Yiisoft\Files\PathMatcher\PathMatcherInterface,
+     *     filter?: PathMatcherInterface,
      *     recursive?: bool
      * }
      */
