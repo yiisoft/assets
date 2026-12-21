@@ -247,7 +247,7 @@ final class AssetRegistrar
     /**
      * Registers a CSS file.
      *
-     * @param mixed[]|string $css
+     * @param CssFile|string $css
      *
      * @throws InvalidConfigException
      */
@@ -326,7 +326,7 @@ final class AssetRegistrar
     /**
      * Registers a JavaScript file.
      *
-     * @param mixed[]|string $js
+     * @param JsFile|string $js
      *
      * @throws InvalidConfigException
      */

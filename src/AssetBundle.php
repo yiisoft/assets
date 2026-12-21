@@ -21,6 +21,7 @@ use Yiisoft\Files\PathMatcher\PathMatcherInterface;
  * @phpstan-import-type CssString from AssetManager
  * @phpstan-import-type JsFile from AssetManager
  * @phpstan-import-type JsString from AssetManager
+ * @phpstan-import-type ConverterOptions from AssetConverterInterface
  */
 class AssetBundle
 {
@@ -143,7 +144,7 @@ class AssetBundle
      *      ],
      * ];
      *
-     * @var array<string, array{command?: string, path?: string}|null>
+     * @var ConverterOptions
      */
     public array $converterOptions = [
         'less' => null,
