@@ -2,6 +2,7 @@
 
 ## 5.1.3 under development
 
+- Enh #185: Add PHP 8.6 support (@vjik)
 - Chg #184: Replace Psalm with PHPStan (@vjik)
 - New #171: Add optional `$hashCallback` parameter to `AssetPublisher` constructor (@plux96)
 - Enh #172: Explicitly import classes and constants in "use" section (@mspirkov)
